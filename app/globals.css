@@ -1,24 +1,21 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 :root {
   --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 10, 10, 15; /* Deep space blue/black */
+  --background-start-rgb: 10, 10, 15;
+  /* Deep space blue/black */
   --background-end-rgb: 0, 0, 0;
 
-  --accent-glow: 0, 112, 243; /* Cyan/Blue flow */
+  --accent-glow: 0, 112, 243;
+  /* Cyan/Blue flow */
 }
 
 @layer base {
   body {
     color: rgb(var(--foreground-rgb));
-    background: linear-gradient(
-        to bottom,
+    background: linear-gradient(to bottom,
         rgb(var(--background-start-rgb)),
-        rgb(var(--background-end-rgb))
-      )
-      fixed;
+        rgb(var(--background-end-rgb))) fixed;
   }
 }
 
@@ -26,18 +23,26 @@
   .glass-panel {
     @apply bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl;
   }
-  
+
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400;
   }
 
   /* Antigravity Floating Animation */
   @keyframes float {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-    100% { transform: translateY(0px); }
+    0% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+
+    100% {
+      transform: translateY(0px);
+    }
   }
-  
+
   .animate-float {
     animation: float 6s ease-in-out infinite;
   }
